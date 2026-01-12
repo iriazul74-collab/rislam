@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riazul Islam - Academic Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-color: #1a365d;
+            --secondary-color: #2d6a4f;
+            --accent-color: #e63946;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --gray-color: #6c757d;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--secondary-color);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 2rem;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--primary-color);
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, #1a365d 0%, #2d6a4f 100%);
+            color: white;
+        }
+        
+        .hero-content {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+        
+        .initials-circle {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            box-shadow: var(--shadow);
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            flex-shrink: 0;
+        }
+        
+        .hero-text h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .hero-text .title {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        /* Sections */
+        .section {
+            padding: 4rem 0;
+            background-color: white;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--secondary-color);
+            display: inline-block;
+        }
+        
+        /* Personal Statement */
+        .personal-statement {
+            background-color: #e8f5e9;
+            padding: 2rem;
+            border-radius: 8px;
+            border-left: 5px solid var(--secondary-color);
+            margin-bottom: 2rem;
+        }
+        
+        /* Experience & Education */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+        
+        .timeline:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background-color: var(--secondary-color);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2.5rem;
+            padding-left: 1.5rem;
+        }
+        
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: -0.5rem;
+            top: 0.5rem;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px var(--secondary-color);
+        }
+        
+        .timeline-date {
+            color: var(--secondary-color);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .timeline-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .timeline-subtitle {
+            color: var(--gray-color);
+            font-style: italic;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Publications */
+        .publications-list {
+            list-style: none;
+        }
+        
+        .publication-item {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .publication-item:last-child {
+            border-bottom: none;
+        }
+        
+        .pub-title {
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+        
+        .pub-authors {
+            color: var(--secondary-color);
+            margin-bottom: 0.3rem;
+        }
+        
+        .pub-details {
+            color: var(--gray-color);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .pub-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        
+        .pub-link:hover {
+            text-decoration: underline;
+        }
+        
+        /* Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .skill-category {
+            background-color: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .skill-category h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+        
+        .skill-list {
+            list-style: none;
+        }
+        
+        .skill-list li {
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .skill-list li:before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--secondary-color);
+        }
+        
+        /* Conference & Workshops */
+        .event-item {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .event-item:last-child {
+            border-bottom: none;
+        }
+        
+        .event-title {
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+        
+        .event-date {
+            color: var(--secondary-color);
+            font-size: 0.9rem;
+        }
+        
+        /* References */
+        .references-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        
+        .reference-card {
+            background-color: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-top: 4px solid var(--secondary-color);
+        }
+        
+        .reference-name {
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .reference-title {
+            font-style: italic;
+            margin-bottom: 0.5rem;
+        }
+        
+        .reference-contact {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            margin: 1.5rem 0;
+        }
+        
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+        }
+        
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+        
+        .copyright {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .contact-info {
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background-color: white;
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: var(--shadow);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 0.5rem 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .references-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+            
+            .initials-circle {
+                width: 200px;
+                height: 200px;
+                font-size: 3rem;
+            }
+            
+            .section {
+                padding: 2.5rem 0;
+            }
+            
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .hero .contact-info {
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">Riazul <span>Islam</span></a>
+                
+                <ul class="nav-links">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#education">Education</a></li>
+                    <li><a href="#publications">Publications</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#references">References</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="initials-circle">
+                    RI
+                </div>
+                <div class="hero-text">
+                    <h1>Riazul Islam</h1>
+                    <p class="title">Lecturer | Electrical and Electronic Engineering Researcher</p>
+                    <p>Seeking for M.Sc studentship where I can enhance and apply my potentials for contributing fields of Electronic Engineering.</p>
+                    
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-university"></i>
+                            <span>International Islamic University Chittagong</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+8801783339233</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>r.islam@iiuc.ac.bd / iriazul74@gmail.com</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="container">
+        <!-- Personal Statement -->
+        <section id="about" class="section">
+            <h2 class="section-title">Personal Statement</h2>
+            <div class="personal-statement">
+                <p>Seeking for M.Sc studentship where I can enhance and apply my potentials for contributing fields of Electronic Engineering.</p>
+            </div>
+        </section>
+
+        <!-- Current Employment -->
+        <section id="experience" class="section">
+            <h2 class="section-title">Professional Experience</h2>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">October 2019 - Present</div>
+                    <h3 class="timeline-title">Lecturer</h3>
+                    <p class="timeline-subtitle">Dept. of EEE, International Islamic University Chittagong</p>
+                    <p><strong>Teaching:</strong> Circuit Simulation Sessional (Tool- LTspice, PSpice, MATLAB Simulink), Numerical Technique Sessional (MATLAB), VLSI I, VLSI I Sessional (Cadence tool, Quartus II, LTspice, Microwind, DSCH), Electrical Properties of Materials, Solid State Devices courses.</p>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">July 2015 – September 2018</div>
+                    <h3 class="timeline-title">Part Time Faculty</h3>
+                    <p class="timeline-subtitle">Dept. of EEE, Ahsanullah University of Science and Technology, Dhaka</p>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">March 2014 – August 2014</div>
+                    <h3 class="timeline-title">Teaching Assistant</h3>
+                    <p class="timeline-subtitle">Dept. of EEE, International Islamic University Chittagong</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education -->
+        <section id="education" class="section">
+            <h2 class="section-title">Education</h2>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h3 class="timeline-title">B.Sc. (Engg.) in Electrical and Electronic Engineering</h3>
+                    <p class="timeline-subtitle">International Islamic University Chittagong</p>
+                    <div class="timeline-date">CGPA: 3.86 out of 4.00 (Class Position: 1st)</div>
+                    <p><strong>Thesis Title:</strong> Automatic Vehicle Number Plate Recognition Using Structured Elements (Using MATLAB)</p>
+                    <p>This research presents a prosperous method to identify vehicle number plates using morphological operations and implemented by MATLAB.</p>
+                </div>
+            </div>
+            
+            <div style="margin-top: 2rem;">
+                <h3 style="color: var(--primary-color); margin-bottom: 1rem;">Scholarship</h3>
+                <p>Merit Scholarship with partial tuition fee waiver for above 3.50 results from autumn 2010 to spring 2014 at IIUC.</p>
+            </div>
+        </section>
+
+        <!-- Publications -->
+        <section id="publications" class="section">
+            <h2 class="section-title">Publications</h2>
+            
+            <div style="margin-bottom: 2rem;">
+                <h3 style="color: var(--primary-color); margin-bottom: 1rem;">Journal Article</h3>
+                <ul class="publications-list">
+                    <li class="publication-item">
+                        <div class="pub-title">A New Model of Dynamic Logic Circuit with NMOS based Keeper</div>
+                        <div class="pub-authors">Riazul Islam, Satyen Biswas</div>
+                        <div class="pub-details">Acta Universitatis Sapientiae, Electrical and Mechanical Engineering, vol.12, no.1, 2020, pp.1-14</div>
+                        <a href="https://doi.org/10.2478/auseme-2020-0001" class="pub-link" target="_blank">
+                            <i class="fas fa-external-link-alt"></i> View Publication
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            
+            <div>
+                <h3 style="color: var(--primary-color); margin-bottom: 1rem;">Conference Proceedings</h3>
+                <ul class="publications-list">
+                    <li class="publication-item">
+                        <div class="pub-title">A New Model for Low Power Dynamic Logic Circuit</div>
+                        <div class="pub-authors">Riazul Islam, Satyendra N. Biswas</div>
+                        <div class="pub-details">Fifth IEEE Region 10 (Asia Pacific) Humanitarian Technology Conference (R10HTC) 2017, Dhaka, Bangladesh</div>
+                        <a href="http://ieeexplore.ieee.org/document/8288970/" class="pub-link" target="_blank">
+                            <i class="fas fa-external-link-alt"></i> View Proceedings
+                        </a>
+                    </li>
+                    
+                    <li class="publication-item">
+                        <div class="pub-title">A High Performance Dynamic Logic with nMOS based Resistive Keeper Circuit</div>
+                        <div class="pub-authors">Riazul Islam, Kazi Fatima Sharif, Abdullah Al Mamun, MD. Shah Miran, Satyendra N. Biswas, Sunil R. Das, Mansour Assaf, Emil M. Petriu</div>
+                        <div class="pub-details">2017 IEEE Symposium on Computer Applications & Industrial Electronics (ISCAIE'17), Langkawi Island, Malaysia</div>
+                        <a href="http://ieeexplore.ieee.org/abstract/document/8074950/" class="pub-link" target="_blank">
+                            <i class="fas fa-external-link-alt"></i> View Proceedings
+                        </a>
+                    </li>
+                    
+                    <li class="publication-item">
+                        <div class="pub-title">A Low Power Dynamic Logic with nMOS based Resistive Keeper Circuit</div>
+                        <div class="pub-authors">Riazul Islam, Kazi Fatima Sharif, Mahbubul Haque, Satyendra N. Biswas, Sunil R. Das, Mansour Assaf, Emil M. Petriu</div>
+                        <div class="pub-details">International Conference Innovative Mechanisms for Industry Applications (ICIMIA'17), Bengaluru, India</div>
+                        <a href="http://ieeexplore.ieee.org/abstract/document/7975597/" class="pub-link" target="_blank">
+                            <i class="fas fa-external-link-alt"></i> View Proceedings
+                        </a>
+                    </li>
+                    
+                    <li class="publication-item">
+                        <div class="pub-title">N-FinFET based Resistive Keeper Circuit for Low Power Dynamic Logic</div>
+                        <div class="pub-authors">Riazul Islam, Kazi Fatima Sharif, Satyen Biswas, Satyendra N. Biswas, Sunil R. Das, Mansour Assaf, Emil M. Petriu</div>
+                        <div class="pub-details">International Conference Innovative Mechanisms for Industry Applications (ICIMIA'17), Bengaluru, India</div>
+                        <a href="http://ieeexplore.ieee.org/abstract/document/7975600/" class="pub-link" target="_blank">
+                            <i class="fas fa-external-link-alt"></i> View Proceedings
+                        </a>
+                    </li>
+                    
+                    <li class="publication-item">
+                        <div class="pub-title">Automatic Vehicle Number Plate Recognition Using Structured Elements</div>
+                        <div class="pub-authors">Riazul Islam, Kazi Fatima Sharif, Satyen Biswas</div>
+                        <div class="pub-details">IEEE Conference on Systems, Process and Control (ICSPC'15), Kuala Lumpur, Malaysia</div>
+                        <a href="http://ieeexplore.ieee.org/document/7473557/" class="pub-link" target="_blank">
+                            <i class="fas fa-external-link-alt"></i> View Proceedings
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Skills -->
+        <section id="skills" class="section">
+            <h2 class="section-title">Technical Skills</h2>
+            
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>Simulation Tools</h3>
+                    <ul class="skill-list">
+                        <li>MATLAB/Simulink</li>
+                        <li>PowerWorld Simulator</li>
+                        <li>Proteus</li>
+                        <li>OrCAD</li>
+                        <li>Microwind</li>
+                        <li>DSCH</li>
+                        <li>Verilog</li>
+                        <li>LTspice</li>
+                        <li>HSpice</li>
+                        <li>Cadence tools</li>
+                        <li>Quartus II</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-category">
+                    <h3>Teaching Areas</h3>
+                    <ul class="skill-list">
+                        <li>Circuit Simulation</li>
+                        <li>Numerical Techniques</li>
+                        <li>VLSI Design</li>
+                        <li>Electrical Properties of Materials</li>
+                        <li>Solid State Devices</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-category">
+                    <h3>Research Expertise</h3>
+                    <ul class="skill-list">
+                        <li>Dynamic Logic Circuits</li>
+                        <li>Low Power Circuit Design</li>
+                        <li>FinFET Technology</li>
+                        <li>Image Processing (MATLAB)</li>
+                        <li>VLSI Design Automation</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conferences & Workshops -->
+        <section class="section">
+            <h2 class="section-title">Conferences, Workshops & Seminars</h2>
+            
+            <div style="margin-bottom: 2rem;">
+                <h3 style="color: var(--primary-color); margin-bottom: 1rem;">Conferences Attended</h3>
+                <div class="event-item">
+                    <div class="event-title">International Conference on Computer, Communication, Chemical, Material and Electronic Engineering (IC⁴ME²-2018)</div>
+                    <div class="event-date">8-9th February 2018, Rajshahi University, Rajshahi</div>
+                </div>
+                
+                <div class="event-item">
+                    <div class="event-title">Fifth IEEE Region 10 (Asia Pacific) Humanitarian Technology Conference (R10HTC 2017)</div>
+                    <div class="event-date">21-23rd December 2017, Dhaka, Bangladesh</div>
+                </div>
+                
+                <div class="event-item">
+                    <div class="event-title">2017 IEEE Symposium on Computer Applications & Industrial Electronics (ISCAIE'17)</div>
+                    <div class="event-date">23-24th April 2017, Langkawi Island, Malaysia</div>
+                </div>
+                
+                <div class="event-item">
+                    <div class="event-title">IEEE Conference on Systems, Process and Control (ICSPC'15)</div>
+                    <div class="event-date">18-20th December 2015, Kuala Lumpur, Malaysia</div>
+                </div>
+            </div>
+            
+            <div style="margin-bottom: 2rem;">
+                <h3 style="color: var(--primary-color); margin-bottom: 1rem;">Workshops Attended</h3>
+                <div class="event-item">
+                    <div class="event-title">Two Day Short Course in Full Custom Very Large Scale Integrated Circuit Design</div>
+                    <div class="event-date">BUET, Dhaka, 2016</div>
+                </div>
+                
+                <div class="event-item">
+                    <div class="event-title">One Day Long Workshop on PowerWorld Simulator</div>
+                    <div class="event-date">Dhaka, 2013</div>
+                </div>
+                
+                <div class="event-item">
+                    <div class="event-title">3 Month Long Certificate Course on Microcontroller</div>
+                    <div class="event-date">Engineering Stuff College, IEB, Ramna, Dhaka, 2013</div>
+                </div>
+                
+                <div class="event-item">
+                    <div class="event-title">One Day Long Workshops in Robotics</div>
+                    <div class="event-date">IIUC, Dhaka, 2012</div>
+                </div>
+                
+                <div class="event-item">
+                    <div class="event-title">Solar Charge Controllers for Solar Home System</div>
+                    <div class="event-date">IEEE Bangladesh Section, BUET, 26th February 2015</div>
+                </div>
+            </div>
+            
+            <div>
+                <h3 style="color: var(--primary-color); margin-bottom: 1rem;">Seminars Attended</h3>
+                <div class="event-item">
+                    <div class="event-title">Technical Seminar on Towards Accountable and Trustworthy Cloud Computing</div>
+                    <div class="event-date">By Dr. Ragib Hasan, University of Alabama at Birmingham, Bangladesh-Korea Information Access Center, BUET, Dhaka</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- References -->
+        <section id="references" class="section">
+            <h2 class="section-title">References</h2>
+            
+            <div class="references-grid">
+                <div class="reference-card">
+                    <div class="reference-name">Satyen Biswas Ph.D., P.E.</div>
+                    <div class="reference-title">Professor, Dept. of Electrical and Electronic Engineering</div>
+                    <p>Ahsanullah University of Science and Technology<br>
+                    141- 142 Tejgaon, Dhaka-1208, Bangladesh</p>
+                    <div class="reference-contact">
+                        <p><strong>Tel:</strong> 880-2-8870422 ext. 601</p>
+                        <p><strong>Cell:</strong> 880-1742513117</p>
+                        <p><strong>Email:</strong> sbiswas.eee@aust.edu / sbiswas@linuxmail.org</p>
+                        <p><strong>Relation:</strong> Academic</p>
+                    </div>
+                </div>
+                
+                <div class="reference-card">
+                    <div class="reference-name">Muhammad Athar Uddin</div>
+                    <div class="reference-title">Associate Professor, Dept. of Electrical and Electronic Engineering</div>
+                    <p>International Islamic University Chittagong<br>
+                    Chittagong, Bangladesh</p>
+                    <div class="reference-contact">
+                        <p><strong>Phone:</strong> +8801911610657</p>
+                        <p><strong>Email:</strong> maueeeiiuc@gmail.com</p>
+                        <p><strong>Relation:</strong> Academic</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">Riazul Islam</div>
+                <p>Lecturer | Electrical and Electronic Engineering Researcher</p>
+                
+                <div class="contact-info" style="justify-content: center; margin: 1.5rem 0;">
+                    <div class="contact-item">
+                        <i class="fas fa-university"></i>
+                        <span>International Islamic University Chittagong</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+8801783339233</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>r.islam@iiuc.ac.bd</span>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <a href="#about">About</a>
+                    <a href="#experience">Experience</a>
+                    <a href="#education">Education</a>
+                    <a href="#publications">Publications</a>
+                    <a href="#skills">Skills</a>
+                    <a href="#references">References</a>
+                </div>
+                
+                <p class="copyright">© 2023 Riazul Islam. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.querySelector('.nav-links').classList.remove('active');
+            });
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Highlight active section in navigation
+        window.addEventListener('scroll', function() {
+            let current = '';
+            const sections = document.querySelectorAll('.section');
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if(pageYOffset >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+                if(link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
